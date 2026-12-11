@@ -21,6 +21,6 @@ jobs:
           fetch-depth: 0
       
       - name: Test Action
-        uses: Surabhis12/sanity-check-action@release/v1.1.0  # Your branch
+        uses: Surabhis12/sanity-check-action@v1.1.0  # Your branch
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,26 +1,30 @@
-name: Test Sanity Check
+name: Sanity Check
 
+# Runs on every pull request, and can be started manually to scan the whole repository.
 on:
   pull_request:
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
 
-    
 permissions:
-  contents: read
-  pull-requests: write
-  issues: write
+  contents: read         # read the repository
+  pull-requests: write   # post the results comment
+  issues: write          # apply the pass/fail label
 
 jobs:
-  test-basic:
+  sanity-check:
+    name: Sanity Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-      
-      - name: Test Action
-        uses: Surabhis12/sanity-check-action@v1.1.3  # Your branch
+          fetch-depth: 0   # needed to find the files changed in the pull request
+
+      - name: Run Multi-Language Sanity Check
+        uses: Surabhis12/sanity-check-action@v1.1.4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          # The reference samples contain deliberate flaws, so they are
+          # skipped here and only scanned when copied into a pull request.
+          ignore-patterns: 'samples/**'

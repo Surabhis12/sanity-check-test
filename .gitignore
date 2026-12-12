@@ -1,0 +1,5 @@
+# Temporary files created by the sanity check scripts
+*_files.txt
+cppcheck_output.txt
+*_check.txt
+.DS_Store
